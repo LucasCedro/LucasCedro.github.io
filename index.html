@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#050505" />
-  <meta name="description" content="Lucas Cedro Temponi (phantonite) — pentest in training, web + network. eJPT. Public write-ups." />
+  <meta name="description" content="Lucas Cedro Temponi (phantonite) — eJPT-certified Python developer seeking junior web and API security roles from Brazil." />
   <title>Lucas Cedro Temponi — Offensive Security</title>
   <link rel="canonical" href="https://lucascedro.github.io/" />
   <link rel="icon" href="assets/avatar.jpg" type="image/jpeg" />
@@ -421,12 +421,13 @@
         <img src="assets/avatar.jpg" alt="Phantonite — red hooded operator mark" class="den-hero-avatar" width="200" height="200" />
         <div class="den-board-text">
           <h1>LUCAS <span>CEDRO</span></h1>
-          <p class="den-tag">pentest in training · web + network</p>
+          <p class="den-tag">Python developer · web &amp; API security</p>
           <p class="den-status"><span class="dot" aria-hidden="true"></span>eJPT (INE) · Metasploit &amp; pivoting</p>
           <ul class="den-links">
             <li><a href="https://www.linkedin.com/in/olucascedro" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://tryhackme.com/p/Phantonite" target="_blank" rel="noopener">TryHackMe</a></li>
             <li><a href="https://medium.com/@eng.lucascedro" target="_blank" rel="noopener">Medium</a></li>
+            <li><a href="Lucas-Cedro-Public-CV.pdf">English CV (PDF)</a></li>
             <li><a href="mailto:eng.lucascedro@gmail.com">Email</a></li>
           </ul>
         </div>
@@ -480,6 +481,12 @@
       <section id="writeups" aria-labelledby="wu-h">
         <div class="sec-head"><h2 id="wu-h">Evidence</h2></div>
         <div data-writeups></div>
+        <details style="margin:1rem 0;line-height:1.6"><summary>Developer brief · Blind SQLi in a PortSwigger lab</summary>
+        <p><strong>Finding.</strong> In this training application, a tracking cookie reached a database query. Changing the truth value of a condition changed whether the page displayed its welcome message.</p>
+        <p><strong>Impact observed.</strong> The response difference disclosed enough information to recover the lab administrator’s password. This finding applies to the training application.</p>
+        <p><strong>Recommended fix.</strong> Pass the tracking value as a bound parameter. Review other uses of the same query helper and restrict the application account’s database permissions.</p>
+        <p><strong>Proposed retest.</strong> Verify that unexpected cookie values are treated as literal data and that recognized and unrecognized tracking IDs still produce their intended responses. Add a regression test at the query boundary. The published exercise documents the finding; remediation and retesting are proposed follow-up work.</p>
+        </details>
       </section>
 
       <section aria-labelledby="about-h">
@@ -487,14 +494,14 @@
         <div class="about-layout">
           <div aria-hidden="true"></div>
           <div class="dossier-about">
-            <p>Came from data analytics and engineering. Years in logs, SQL, and systems that don’t match the ticket. Same attention, other side of the wire: how web and network targets actually fail.</p>
+            <p>I built a Flask and PostgreSQL API that served Brazilian climate data to developers and analysts. Today I apply that development experience to web security labs and write up my findings in English. I can work remotely from Goiânia or on site in Goiânia and Aparecida de Goiânia.</p>
             <p>Write-ups are how I think on paper — what I saw, what I tried, why it worked. Not command dumps.</p>
             <p>Training: TryHackMe Premium, PortSwigger Web Security Academy. Holds the eJPT (INE). Current focus: Metasploit and pivoting.</p>
           </div>
           <aside class="case-glance">
             <div><span class="glance-k">cert</span><span class="glance-v">eJPT</span></div>
             <div><span class="glance-k">labs</span><span class="glance-v">THM Premium · PortSwigger</span></div>
-            <div><span class="glance-k">seeking</span><span class="glance-v">junior / intern · remote or AU relocation</span></div>
+            <div><span class="glance-k">seeking</span><span class="glance-v">Junior AppSec / pentest · remote from Brazil</span></div>
           </aside>
         </div>
       </section>
@@ -531,7 +538,7 @@
 
     <footer class="den-foot">
       <span>phantonite@garage</span>
-      <span>open to junior pentest / intern · remote or AU relocation</span>
+      <span>Junior AppSec / pentest · remote from Brazil</span>
       <a href="mailto:eng.lucascedro@gmail.com">eng.lucascedro@gmail.com</a>
     </footer>
   </div>
@@ -542,14 +549,14 @@
       handle: "phantonite",
       host: "garage",
       name: "Lucas Cedro Temponi",
-      roleShort: "pentest in training · web + network",
+      roleShort: "Python developer · web and API security",
       from: "data engineering → offensive security",
-      seeking: "open to junior pentest / intern · remote or AU relocation",
+      seeking: "Junior AppSec / pentest · remote from Brazil",
       cert: "eJPT",
       focus: "Metasploit & Pivoting",
       labs: "TryHackMe Premium · PortSwigger Web Security Academy",
       about: [
-        "Came from data analytics and engineering. Years in logs, SQL, and systems that don’t match the ticket. Same attention, other side of the wire: how web and network targets actually fail.",
+        "I built a Flask and PostgreSQL API that served Brazilian climate data to developers and analysts. Today I apply that development experience to web security labs and write up my findings in English. I can work remotely from Goiânia or on site in Goiânia and Aparecida de Goiânia.",
         "Write-ups are how I think on paper — what I saw, what I tried, why it worked. Not command dumps.",
         "Training: TryHackMe Premium, PortSwigger Web Security Academy. Holds the eJPT (INE). Current focus: Metasploit and pivoting."
       ],
@@ -569,7 +576,7 @@
           platform: "PortSwigger Web Security Academy",
           tools: "Burp Suite (Intruder)",
           description: "Exploited a blind SQL injection using the application's conditional responses, extracting the administrator's password character-by-character with Burp Intruder.",
-          note: "UNION and error-based were silent — the cookie isn't reflected. The only oracle was a Welcome back banner. On a live app I'd hunt that boolean tell in tracking cookies before smashing the login form.",
+          note: "I compared two responses that differed by a single condition. The banner helped me distinguish a database-dependent change from ordinary page behavior.",
           glance: {
             oracle: "boolean · Welcome back",
             vector: "TrackingId cookie",
